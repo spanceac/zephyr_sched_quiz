@@ -1,0 +1,63 @@
+:root{
+  --bg:#f6f8fa;
+  --card:#fff;
+  --accent:#0366d6;
+  --success:#0f9d58;
+  --danger:#d73a49;
+}
+*{box-sizing:border-box}
+body{font-family:Inter,system-ui,Arial,sans-serif;background:var(--bg);margin:0;padding:24px;color:#111}
+main{max-width:780px;margin:24px auto}
+.site-credit-wrap{}
+#site-credit{position:fixed;left:12px;bottom:12px;top:auto;font-size:13px;color:#333;background:rgba(255,255,255,0.9);padding:8px 10px;border-radius:6px;box-shadow:0 6px 18px rgba(0,0,0,0.06);z-index:1000}
+#site-credit a{color:var(--accent);text-decoration:none}
+#site-credit a:hover{text-decoration:underline}
+@media (max-width:700px){#site-credit{display:none}}
+.card{background:var(--card);padding:20px;border-radius:8px;box-shadow:0 4px 14px rgba(25,25,25,0.06);position:relative}
+h1,h2,h3{margin:0 0 12px}
+.answers{margin:16px 0}
+.answers .item{display:flex;gap:10px;align-items:flex-start;padding:10px;border:1px solid #e6e6e6;border-radius:6px;margin-bottom:8px;cursor:pointer}
+.answers .item input{margin-top:4px}
+.answers .item .content{flex:1}
+.controls{display:flex;gap:10px;margin-top:12px}
+.btn{padding:8px 12px;border-radius:6px;border:0;cursor:pointer}
+.btn.primary{background:var(--accent);color:#fff}
+.btn.ghost{background:transparent;border:1px solid #ddd}
+.result{margin-top:12px;font-weight:600}
+.explain{margin-top:12px;padding:12px;background:#fbfbff;border-left:4px solid #e6e9ff}
+.disabled{opacity:0.6;pointer-events:none}
+.center{text-align:center}
+
+/* Code block wrapping: preserve newlines and allow wrapping for long lines */
+pre, pre code { white-space: pre-wrap; white-space: -moz-pre-wrap; white-space: -pre-wrap; white-space: -o-pre-wrap; word-wrap: break-word; overflow:auto; }
+
+/* Logo shown on the right of each question card */
+.card-logo{position:absolute;top:12px;right:12px;width:220px;height:auto;border-radius:4px;box-shadow:0 6px 18px rgba(0,0,0,0.06);opacity:0.98}
+@media (max-width:600px){.card-logo{width:180px;right:8px;top:8px}}
+
+/* Ensure multi-line answers use a white card-style background (not highlight.js gray) */
+.answers .item pre{background:#fff !important;border:1px solid #f0f0f0;padding:8px;border-radius:6px;margin:0}
+.answers .item pre code{background:transparent !important;padding:0 !important}
+/* Override highlight.js light-gray background for code blocks inside answers */
+.answers .item pre code.hljs,
+.answers .item pre.hljs,
+.answers .item pre .hljs {
+  background: transparent !important;
+  color: inherit !important;
+}
+
+/* Ensure the pre container uses white background so it matches single-line answers */
+.answers .item pre,
+.answers .item pre code,
+.answers .item pre.hljs,
+.answers .item pre code.hljs {
+  background: #fff !important;
+}
+
+/* Style for plain multi-line answer outputs (no syntax highlighting) */
+.answers .item pre.answer-output{background:#fff;border:1px solid #f0f0f0;padding:8px;border-radius:6px;margin:0;font-family:inherit}
+.answers .item pre.answer-output code{background:transparent;padding:0;color:inherit}
+/* Plain multi-line answer rendered as paragraphs to match single-line answers */
+.answer-plain{font-family:inherit;color:inherit}
+.answer-plain p{margin:0 0 6px 0}
+
