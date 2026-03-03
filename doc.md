@@ -70,7 +70,7 @@ THIS
 A
 
 ### Explanation
-Thread 1 waits to take a semaphore with an initial count of 0. Thread2 will give(increment) that semaphore, which will make Thread1 ready. Thread2 doesn't do any explicit operation that invokes the scheduler(sleeping, yielding, etc.). The scheduler is invoked by the kernel only after Thread2 finishes and now the scheduler executes Thread1. Both threads have the same cooperative priority but the priorities don't matter in this case.
+Thread 1 waits to take a semaphore with an initial count of 0. Thread2 will give(increment) that semaphore, which will make Thread1 ready. Giving the semaphore is a reschedule point so the scheduler evaluates if it should run a different thread. Since Thread2 is a cooperative thread, the scheduler is not allowed to switch to a different thread. Cooperative threads can allow the scheduler to run other threads only at their explicit requests, by sleeping or yielding. Thread2 doesn't do any of these. The scheduler is invoked by the kernel after Thread2 finishes and now the scheduler executes Thread1. Both threads have the same cooperative priority but the priorities don't matter in this case.
 
 ## Question 2
 What does this code print when it runs?
@@ -122,7 +122,7 @@ THIS
 A
 
 ### Explanation
-Thread 1 waits to take a semaphore with an initial count of 0. Thread2 will give(increment) that semaphore, which will make Thread1 ready. Thread2 doesn't do any explicit operation that invokes the scheduler(sleeping, yielding, etc.). The scheduler is invoked by the kernel only after Thread2 finishes and now the scheduler executes Thread1. Thread1 has a higher priority than Thread2 but the priorities doen't matter in this case.
+Thread 1 waits to take a semaphore with an initial count of 0. Thread2 will give(increment) that semaphore, which will make Thread1 ready. Giving the semaphore is a reschedule point so the scheduler evaluates if it should run a different thread. Since Thread2 is a cooperative thread, the scheduler is not allowed to switch to a different thread. Cooperative threads can allow the scheduler to run other threads only at their explicit requests, by sleeping or yielding. Thread2 doesn't do any of these. The scheduler is invoked by the kernel after Thread2 finishes and now the scheduler executes Thread1. Thread1 has a higher priority than Thread2 but the priorities doen't matter in this case.
 
 ## Question 3
 What does this code print when it runs?
@@ -174,7 +174,7 @@ THIS
 A
 
 ### Explanation
-Thread 1 waits to take a semaphore with an initial count of 0. Thread2 will give(increment) that semaphore, which will make Thread1 ready. Thread2 doesn't do any explicit operation that invokes the scheduler(sleeping, yielding, etc.). The scheduler is invoked by the kernel only after Thread2 finishes and now the scheduler executes Thread1. Thread1 has a lower priority than Thread2 but the priorities doen't matter in this case.
+Thread 1 waits to take a semaphore with an initial count of 0. Thread2 will give(increment) that semaphore, which will make Thread1 ready. Giving the semaphore is a reschedule point so the scheduler evaluates if it should run a different thread. Since Thread2 is a cooperative thread, the scheduler is not allowed to switch to a different thread. Cooperative threads can allow the scheduler to run other threads only at their explicit requests, by sleeping or yielding. Thread2 doesn't do any of these. The scheduler is invoked by the kernel after Thread2 finishes and now the scheduler executes Thread1. Thread1 has a lower priority than Thread2 but the priorities doen't matter in this case.
 
 ## Question 4
 What does this code print when it runs?
@@ -227,7 +227,7 @@ THIS
 B
 
 ### Explanation
-Thread 1 waits to take a semaphore with an initial count of 0. Thread2 will give(increment) that semaphore, which will make Thread1 ready. Thread2 calls k_yield() which invokes the scheduler to run a thread with a higher or equal priority. Since Thread1 is now ready and has an equal priority to that of Thread2, Thread1 will fully execute before returning execution to Thread2.
+Thread 1 waits to take a semaphore with an initial count of 0. Thread2 will give(increment) that semaphore, which will make Thread1 ready. Giving the semaphore is a reschedule point so the scheduler evaluates if it should run a different thread. Since Thread2 is a cooperative thread, the scheduler is not allowed to switch to a different thread. Cooperative threads can allow the scheduler to run other threads only at their explicit requests, by sleeping or yielding. After giving the semaphore, Thread2 calls k_yield() which invokes the scheduler to run a thread with a higher or equal priority. Since Thread1 is now ready and has an equal priority to that of Thread2, Thread1 will fully execute before returning execution to Thread2.
 
 ## Question 5
 What does this code print when it runs?
@@ -280,7 +280,7 @@ THIS
 B
 
 ### Explanation
-Thread 1 waits to take a semaphore with an initial count of 0. Thread2 will give(increment) that semaphore, which will make Thread1 ready. Thread2 calls k_yield() which invokes the scheduler to run a thread with a higher or equal priority. Since Thread1 is now ready and has a higher priority than that of Thread2, Thread1 will fully execute before returning execution to Thread2.
+Thread 1 waits to take a semaphore with an initial count of 0. Thread2 will give(increment) that semaphore, which will make Thread1 ready. Giving the semaphore is a reschedule point so the scheduler evaluates if it should run a different thread. Since Thread2 is a cooperative thread, the scheduler is not allowed to switch to a different thread. Cooperative threads can allow the scheduler to run other threads only at their explicit requests, by sleeping or yielding. After giving the semaphore, Thread2 calls k_yield() which invokes the scheduler to run a thread with a higher or equal priority. Since Thread1 is now ready and has a higher priority than that of Thread2, Thread1 will fully execute before returning execution to Thread2.
 
 ## Question 6
 What does this code print when it runs?
@@ -333,7 +333,7 @@ THIS
 A
 
 ### Explanation
-Thread 1 waits to take a semaphore with an initial count of 0. Thread2 will give(increment) that semaphore, which will make Thread1 ready. Thread2 calls k_yield() which invokes the scheduler to run a thread with a higher or equal priority. Even though Thread1 is ready to execute, it has a lower priority than that of Thread2, thus the scheduler will run it only after Thread2 finishes execution.
+Thread 1 waits to take a semaphore with an initial count of 0. Thread2 will give(increment) that semaphore, which will make Thread1 ready. Giving the semaphore is a reschedule point so the scheduler evaluates if it should run a different thread. Since Thread2 is a cooperative thread, the scheduler is not allowed to switch to a different thread. Cooperative threads can allow the scheduler to run other threads only at their explicit requests, by sleeping or yielding. After giving the semaphore, Thread2 calls k_yield() which invokes the scheduler to run a thread with a higher or equal priority. Even though Thread1 is ready to execute, it has a lower priority than that of Thread2, thus the scheduler will run it only after Thread2 finishes execution.
 
 ## Question 7
 What does this code print when it runs?
@@ -386,7 +386,7 @@ THIS
 B
 
 ### Explanation
-Thread 1 waits to take a semaphore with an initial count of 0. Thread2 will give(increment) that semaphore, which will make Thread1 ready. Thread2 calls k_sleep() which invokes the scheduler, that will run a ready thread. Since Thread1 was made ready it will be run by the scheduler before returning
+Thread 1 waits to take a semaphore with an initial count of 0. Thread2 will give(increment) that semaphore, which will make Thread1 ready. Giving the semaphore is a reschedule point so the scheduler evaluates if it should run a different thread. Since Thread2 is a cooperative thread, the scheduler is not allowed to switch to a different thread. Cooperative threads can allow the scheduler to run other threads only at their explicit requests, by sleeping or yielding. After giving the semaphore, Thread2 calls k_sleep() which invokes the scheduler, that will run a ready thread. Since Thread1 was made ready it will be run by the scheduler before returning
 execution to Thread2. Both threads have the same cooperative priority but the priorities don't matter in this case.
 
 ## Question 8
@@ -440,7 +440,7 @@ THIS
 B
 
 ### Explanation
-Thread 1 waits to take a semaphore with an initial count of 0. Thread2 will give(increment) that semaphore, which will make Thread1 ready. Thread2 calls k_sleep() which invokes the scheduler, that will run a ready thread. Since Thread1 was made ready it will be run by the scheduler before returning
+Thread 1 waits to take a semaphore with an initial count of 0. Thread2 will give(increment) that semaphore, which will make Thread1 ready. Giving the semaphore is a reschedule point so the scheduler evaluates if it should run a different thread. Since Thread2 is a cooperative thread, the scheduler is not allowed to switch to a different thread. Cooperative threads can allow the scheduler to run other threads only at their explicit requests, by sleeping or yielding. After giving the semaphore, Thread2 calls k_sleep() which invokes the scheduler, that will run a ready thread. Since Thread1 was made ready it will be run by the scheduler before returning
 execution to Thread2. Thread1 has a higher priority than Thread2 but the priorities don't matter in this case.
 
 ## Question 9
@@ -494,7 +494,7 @@ THIS
 B
 
 ### Explanation
-Thread 1 waits to take a semaphore with an initial count of 0. Thread2 will give(increment) that semaphore, which will make Thread1 ready. Thread2 calls k_sleep() which invokes the scheduler, that will run a ready thread. Since Thread1 was made ready it will be run by the scheduler before returning
+Thread 1 waits to take a semaphore with an initial count of 0. Thread2 will give(increment) that semaphore, which will make Thread1 ready. Giving the semaphore is a reschedule point so the scheduler evaluates if it should run a different thread. Since Thread2 is a cooperative thread, the scheduler is not allowed to switch to a different thread. Cooperative threads can allow the scheduler to run other threads only at their explicit requests, by sleeping or yielding. After giving the semaphore, Thread2 calls k_sleep() which invokes the scheduler, that will run a ready thread. Since Thread1 was made ready it will be run by the scheduler before returning
 execution to Thread2. Thread1 has a lower priority than Thread2 but the priorities don't matter in this case.
 
 ## Question 10
@@ -552,7 +552,7 @@ THIS
 A
 
 ### Explanation
-Thread 1 waits to take a semaphore with an initial count of 0. Thread2 calls k_yield() which invokes the scheduler to run a thread with a higher or equal priority. Since Thread1 is now ready and has an equal priority to that of Thread2, Thread1 will start running. Thread1 also calls k_yield(), which invokes the scheduler and returns the execution to Thread2 where it left when it called k_yield(). After Thread2 finishes its execution the scheduler will run Thread1 from where it left when it called k_yield().
+Thread 1 waits to take a semaphore with an initial count of 0. Thread2 will give(increment) that semaphore, which will make Thread1 ready. Giving the semaphore is a reschedule point so the scheduler evaluates if it should run a different thread. Since Thread2 is a cooperative thread, the scheduler is not allowed to switch to a different thread. Cooperative threads can allow the scheduler to run other threads only at their explicit requests, by sleeping or yielding. After giving the semaphore, Thread2 calls k_yield() which invokes the scheduler to run a thread with a higher or equal priority. Since Thread1 is now ready and has an equal priority to that of Thread2, Thread1 will start running. Thread1 also calls k_yield(), which invokes the scheduler and returns the execution to Thread2 where it left when it called k_yield(). After Thread2 finishes its execution the scheduler will run Thread1 from where it left when it called k_yield().
 
 ## Question 11
 What does this code print when it runs?
@@ -609,4 +609,4 @@ THIS
 B
 
 ### Explanation
-Thread 1 waits to take a semaphore with an initial count of 0. Thread2 calls k_yield() which invokes the scheduler to run a thread with a higher or equal priority. Since Thread1 is now ready and has a priority greater than Thread2, Thread1 will start running. Thread1 also calls k_yield(), which invokes the scheduler but there will be no thread available to run, since Thread2 has a lower priority than Thread1. After Thread1 finishes its execution the scheduler will run Thread2 from where it left when it called k_yield().
+Thread 1 waits to take a semaphore with an initial count of 0. Thread2 will give(increment) that semaphore, which will make Thread1 ready. Giving the semaphore is a reschedule point so the scheduler evaluates if it should run a different thread. Since Thread2 is a cooperative thread, the scheduler is not allowed to switch to a different thread. Cooperative threads can allow the scheduler to run other threads only at their explicit requests, by sleeping or yielding. After giving the semaphore, Thread2 calls k_yield() which invokes the scheduler to run a thread with a higher or equal priority. Since Thread1 is now ready and has a priority greater than Thread2, Thread1 will start running. Thread1 also calls k_yield(), which invokes the scheduler but there will be no thread available to run, since Thread2 has a lower priority than Thread1. After Thread1 finishes its execution the scheduler will run Thread2 from where it left when it called k_yield().
